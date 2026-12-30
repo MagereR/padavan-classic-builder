@@ -3,9 +3,10 @@
 Port of Padavan Classic on Linux 4.4.302 to TP-Link Archer C20 v4: MT7628AN,
 MT7610EN, 64 MiB DDR2, 8 MiB SPI NOR, five 100 Mbit/s sockets, no USB.
 
-**NOT TESTED ON HARDWARE.** The board is in development: it is not in the
-Builder catalogue, and its images are kept as Actions artifacts only. They are
-made for the stock TP-Link bootloader.
+**NOT TESTED ON HARDWARE.** Archer C20 v4 is admitted to Builder with the
+Standard and Performance profiles and the shared recipient recipe. Builder
+selection and packaging do not establish device/runtime acceptance. Images target
+the stock TP-Link bootloader only; there is no Breed image.
 
 ## Which image for which bootloader
 
@@ -103,6 +104,16 @@ part of the original task and is dropped: its
 the general file for this SoC starts firmware neither at `0x20000` nor with a
 TP-Link header of version 3.
 
+### Reference for a future 16 MiB hardware variant
+
+A [4PDA report and attachment](https://4pda.to/forum/index.php?showtopic=715256&st=4400#entry129643880) describe a separate Archer C20 v4 fitted with a Winbond W25Q128 SPI NOR. The attachment is a full 16,777,216-byte flash dump with Breed and Keenetic KN-1510 3.8.7. The report mentions device-specific MAC, serial and service fields. Use it as provenance for investigating the modification. Independently establish the flash map and preserve the target device's own data before designing an image.
+
+- Forum archive: `archer+c20v4_KN-1510_stable_3.8.7.keenetik+city_breed_new.bin.zip`
+- Archive SHA-256: `81c5cf5c39a636a5cc2b15ba98f668d0680de92571293844097fd364a158b5f6`
+- Loader reference: [official Breed downloads](https://breed.hackpascal.net/). The supplied `breed_manual-en.docx` is a general English Breed manual from 2018. Its SHA-256 is `3f54f842e71c5c62aadc078cef33e3a2dea7ebcda886a74bb0ae5b516fc53768`.
+
+The Padavan Classic images documented here still target stock TP-Link U-Boot on the 8 MiB board. Compatibility with the 16 MiB modification and Breed has not been evaluated.
+
 ## How the image is built
 
 The board takes the WR1200JS recipe with the reduced services of
@@ -118,8 +129,8 @@ and the same MediaTek 2.4 GHz driver 4.1.0.0. New for this board:
 
 | Profile | Configuration | Compiled |
 | --- | --- | --- |
-| Standard | [archer-c20-v4.config](../.internal/firmware/boards/profiles/reference/archer-c20-v4.config) | for size, `-Os` |
-| Performance | [archer-c20-v4-performance.config](../.internal/firmware/boards/profiles/reference/archer-c20-v4-performance.config) | for speed, `-O2` |
+| Standard | [archer-c20-v4.config](../.internal/firmware/boards/profiles/archer-c20-v4.config) | for size, `-Os` |
+| Performance | [archer-c20-v4-performance.config](../.internal/firmware/boards/profiles/archer-c20-v4-performance.config) | for speed, `-O2` |
 
 Both have the same services, chosen for Zapret2: Zapret2, IPSet, curl with
 OpenSSL 3.5 for downloads over HTTPS, SSH access, Lua, DNS filters with regular
