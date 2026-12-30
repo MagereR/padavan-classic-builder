@@ -164,7 +164,7 @@ def profile_notes(model, profile):
 
 
 def image_suffix(model):
-    return ".bin" if board(model)["image_format"] == "tplink-v3" else ".trx"
+    return ".bin" if board(model).get("image_format") == "tplink-v3" else ".trx"
 
 
 def public_profile_files(profile, verified):
